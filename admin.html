@@ -1,0 +1,107 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hoji Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;700&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="admin.css" />
+</head>
+<body>
+  <main class="admin-wrap">
+    <header>
+      <h1>Painel Admin Hoji</h1>
+      <p>Visualize pedidos, leads e usuarios cadastrados.</p>
+    </header>
+
+    <section class="card" id="adminLoginCard">
+      <h2>Login admin</h2>
+      <form id="adminLoginForm" class="grid">
+        <input type="email" id="adminEmail" placeholder="E-mail admin" required />
+        <input type="password" id="adminPassword" placeholder="Senha" required />
+        <button type="submit">Entrar</button>
+      </form>
+      <small id="adminFeedback"></small>
+      <p class="hint">Padrao inicial: admin@hoji.com / admin1234</p>
+    </section>
+
+    <section class="card hidden" id="adminPanel">
+      <div class="panel-top">
+        <h2 id="adminWelcome">Administrador</h2>
+        <div class="top-actions">
+          <button id="refreshBtn" type="button">Atualizar dados</button>
+          <button id="adminLogoutBtn" type="button">Sair</button>
+        </div>
+      </div>
+
+      <div class="tabs" id="tabs">
+        <button class="tab active" data-tab="orders" type="button">Pedidos</button>
+        <button class="tab" data-tab="leads" type="button">Leads</button>
+        <button class="tab" data-tab="users" type="button">Usuarios</button>
+        <button class="tab" data-tab="lessons" type="button">Aulas</button>
+        <button class="tab" data-tab="resets" type="button">Resets</button>
+      </div>
+
+      <div class="tab-content active" id="tab-orders">
+        <div class="grid">
+          <input type="text" id="ordersSearch" placeholder="Buscar pedidos por cliente, email ou status" />
+          <button type="button" id="ordersExportBtn">Exportar pedidos CSV</button>
+        </div>
+        <div id="ordersContainer"></div>
+        <div class="row">
+          <button type="button" id="ordersPrevBtn">Anterior</button>
+          <small id="ordersPageInfo"></small>
+          <button type="button" id="ordersNextBtn">Proximo</button>
+        </div>
+      </div>
+
+      <div class="tab-content" id="tab-leads">
+        <div class="grid">
+          <input type="text" id="leadsSearch" placeholder="Buscar leads por nome, email ou telefone" />
+          <button type="button" id="leadsExportBtn">Exportar leads CSV</button>
+        </div>
+        <div id="leadsContainer"></div>
+        <div class="row">
+          <button type="button" id="leadsPrevBtn">Anterior</button>
+          <small id="leadsPageInfo"></small>
+          <button type="button" id="leadsNextBtn">Proximo</button>
+        </div>
+      </div>
+
+      <div class="tab-content" id="tab-users">
+        <div class="grid">
+          <input type="text" id="usersSearch" placeholder="Buscar usuarios por nome, email ou perfil" />
+          <button type="button" id="usersExportBtn">Exportar usuarios CSV</button>
+        </div>
+        <div id="usersContainer"></div>
+        <div class="row">
+          <button type="button" id="usersPrevBtn">Anterior</button>
+          <small id="usersPageInfo"></small>
+          <button type="button" id="usersNextBtn">Proximo</button>
+        </div>
+      </div>
+
+      <div class="tab-content" id="tab-lessons">
+        <form id="lessonForm" class="grid">
+          <input type="text" id="lessonIdInput" placeholder="ID da aula (opcional)" />
+          <input type="text" id="lessonTitleInput" placeholder="Titulo da aula" required />
+          <input type="text" id="lessonVideoUrlInput" placeholder="URL do video (opcional se fizer upload)" />
+          <label><input type="checkbox" id="lessonPublishedInput" checked /> Publicada</label>
+          <input type="file" id="lessonVideoFile" accept="video/*" />
+          <button type="submit">Salvar aula</button>
+        </form>
+        <small id="lessonFeedback"></small>
+        <div id="lessonsContainer"></div>
+      </div>
+
+      <div class="tab-content" id="tab-resets">
+        <div id="resetsContainer"></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="admin.js"></script>
+</body>
+</html>
