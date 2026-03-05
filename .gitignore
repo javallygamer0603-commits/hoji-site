@@ -4,3 +4,4 @@ data/*.sqlite
 uploads/
 npm-debug.log*
 .env
+git-askpass.bat
